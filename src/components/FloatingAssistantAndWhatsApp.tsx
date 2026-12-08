@@ -359,7 +359,7 @@ export function FloatingAssistantAndWhatsApp({
             type="button"
             tabIndex={isOpen ? -1 : 0}
             onClick={onToggle}
-            className="w-[52px] h-[52px] rounded-full bg-[#25201D] text-white border border-white/15 shadow-lg inline-flex items-center justify-center hover:bg-[#C41E24] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+            className="w-14 h-14 rounded-full bg-[#25201D] text-white border border-white/15 shadow-lg inline-flex items-center justify-center hover:bg-[#C41E24] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
             aria-label="Abrir Atendente Vila Rica"
             aria-expanded={isOpen}
           >
@@ -367,7 +367,7 @@ export function FloatingAssistantAndWhatsApp({
           </button>
         </div>
 
-        {/* Bottom Circular Button: Official WhatsApp (always unobstructed below the chat panel) */}
+        {/* Bottom Circular Button: Official WhatsApp (exact h-14 match with mobile Order Bag bar) */}
         <div className="relative flex items-center justify-center">
           <span
             aria-hidden="true"
@@ -377,7 +377,7 @@ export function FloatingAssistantAndWhatsApp({
             href={floatingWhatsAppHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative w-[52px] h-[52px] rounded-full bg-[#1E8E3E] text-white shadow-lg inline-flex items-center justify-center hover:bg-[#177231] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
+            className="relative w-14 h-14 rounded-full bg-[#1E8E3E] text-white shadow-lg inline-flex items-center justify-center hover:bg-[#177231] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
             aria-label={`Pedir pelo WhatsApp ${BUSINESS_INFO.whatsappDisplay}`}
           >
             <WhatsAppIcon className="w-6 h-6" />

@@ -145,7 +145,6 @@ export default function App() {
         bag={bag}
         bagPulseKey={bagPulseKey}
         isOpen={isBagOpen}
-        isChatOpen={isChatOpen}
         onOpen={handleOpenBag}
         onClose={handleCloseBag}
         onUpdateQty={handleUpdateQty}

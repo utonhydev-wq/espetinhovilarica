@@ -12,7 +12,6 @@ interface OrderBagProps {
   bag: Record<string, number>;
   bagPulseKey: number;
   isOpen: boolean;
-  isChatOpen: boolean;
   onOpen: () => void;
   onClose: () => void;
   onUpdateQty: (itemId: string, delta: number) => void;
@@ -25,7 +24,6 @@ export function OrderBag({
   bag,
   bagPulseKey,
   isOpen,
-  isChatOpen,
   onOpen,
   onClose,
   onUpdateQty,
@@ -84,53 +82,50 @@ export function OrderBag({
 
   return (
     <>
-      {/* Floating Bottom Order Bar (z-40) — centered on desktop, compact on mobile, hidden when chat open on mobile */}
+      {/* Floating Bottom Order Bar (z-40) — aligned with WhatsApp button on mobile, centered on desktop */}
       <div
         aria-hidden={!showFloatingBar}
-        className={`fixed z-40 left-3 right-[76px] bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] md:left-1/2 md:-translate-x-1/2 md:right-auto md:bottom-5 md:w-auto md:min-w-[340px] md:max-w-[440px] transition-[opacity,transform] duration-250 ease-out ${
+        className={`fixed bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] left-3 right-[5.25rem] h-14 flex items-center justify-between gap-2 px-3 rounded-full bg-[#25201D] text-white border border-white/12 shadow-lg z-40 md:left-1/2 md:-translate-x-1/2 md:right-auto md:bottom-5 md:w-auto md:min-w-[340px] md:max-w-[440px] md:h-auto md:px-3.5 md:py-2 md:gap-4 transition-[opacity,transform] duration-250 ease-out ${
           showFloatingBar
-            ? isChatOpen
-              ? 'opacity-0 translate-y-4 pointer-events-none md:opacity-100 md:translate-y-0 md:pointer-events-auto'
-              : 'opacity-100 translate-y-0 pointer-events-auto'
+            ? 'opacity-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 translate-y-4 pointer-events-none'
         }`}
       >
-        <div className="bg-[#25201D] text-white border border-white/12 shadow-[0_10px_28px_rgba(28,22,18,0.24)] rounded-xl p-2 sm:p-2.5 flex items-center justify-between gap-2.5 sm:gap-4">
-          <button
-            type="button"
-            tabIndex={showFloatingBar ? 0 : -1}
-            onClick={onOpen}
-            className="flex items-center gap-2.5 text-left min-h-[44px] min-w-0 flex-1 cursor-pointer"
-            aria-label="Abrir resumo da sacola"
-          >
-            <span className="relative w-9 h-9 sm:w-10 sm:h-10 bg-white/10 rounded-lg flex items-center justify-center shrink-0 text-[#E5A93B]">
-              <BagIcon className="w-4 h-4" />
-              <span
-                key={bagPulseKey}
-                className="animate-bag-pop absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-[#C41E24] text-white text-[11px] font-bold tabular-nums flex items-center justify-center"
-              >
-                {totalCount}
-              </span>
+        <button
+          type="button"
+          tabIndex={showFloatingBar ? 0 : -1}
+          onClick={onOpen}
+          className="flex items-center gap-2 sm:gap-2.5 text-left min-h-[44px] min-w-0 flex-1 cursor-pointer"
+          aria-label="Abrir resumo da sacola"
+        >
+          <span className="relative w-9 h-9 bg-white/10 rounded-full flex items-center justify-center shrink-0 text-[#E5A93B]">
+            <BagIcon className="w-4 h-4" />
+            <span
+              key={bagPulseKey}
+              className="animate-bag-pop absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C41E24] text-white text-[10px] font-bold tabular-nums flex items-center justify-center"
+            >
+              {totalCount}
             </span>
-            <div className="min-w-0">
-              <p className="text-[11px] sm:text-xs text-[#D5C9C1] leading-tight truncate">
-                {totalCount} {totalCount === 1 ? 'item na sacola' : 'itens na sacola'}
-              </p>
-              <p className="text-sm sm:text-base font-bold tabular-nums text-white leading-tight mt-0.5 whitespace-nowrap">
-                {formatBRL(subtotal)}
-              </p>
-            </div>
-          </button>
+          </span>
+          <div className="min-w-0">
+            <p className="text-[11px] text-[#D5C9C1] leading-tight truncate">
+              {totalCount} {totalCount === 1 ? 'item' : 'itens'}
+              <span className="hidden sm:inline"> na sacola</span>
+            </p>
+            <p className="tabular-nums text-sm md:text-base font-bold text-white leading-tight whitespace-nowrap">
+              {formatBRL(subtotal)}
+            </p>
+          </div>
+        </button>
 
-          <button
-            type="button"
-            tabIndex={showFloatingBar ? 0 : -1}
-            onClick={onOpen}
-            className="min-h-[44px] px-3.5 sm:px-4 py-2 bg-[#C41E24] text-white text-xs sm:text-sm font-semibold rounded-lg hover:bg-[#A6171C] transition-colors duration-200 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            Finalizar
-          </button>
-        </div>
+        <button
+          type="button"
+          tabIndex={showFloatingBar ? 0 : -1}
+          onClick={onOpen}
+          className="min-h-[38px] md:min-h-[40px] px-3.5 py-2 bg-[#C41E24] text-white text-xs md:text-sm font-semibold rounded-full hover:bg-[#A6171C] transition-colors duration-200 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          Finalizar
+        </button>
       </div>
 
       {/* Smooth Slide-Over Order Drawer + Backdrop (z-[60], always above everything) */}
