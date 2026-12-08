@@ -1,0 +1,6 @@
+{
+  "name": "Espetinho Vila Rica",
+  "description": "Site oficial e cardápio digital interativo do Espetinho Vila Rica em Jaboatão dos Guararapes (PE). Espetinhos na brasa, almoço executivo, pratos completos, arrumadinhos e petiscos com pedido rápido no WhatsApp, Delivery Próprio e iFood.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
