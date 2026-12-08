@@ -92,8 +92,9 @@ export function LocationAndReviewSection({ status }: LocationSectionProps) {
             </div>
           </div>
 
-          {/* Right: Calm Matte Charcoal Review Card (eye-friendly contrast, no harsh red wall) */}
-          <div className="lg:col-span-5 reveal-item bg-[#25201D] text-[#FAF8F5] rounded-2xl p-5 sm:p-7 flex flex-col justify-between gap-6">
+          {/* Right: Calm Matte Charcoal Review, Channels & Instagram Card */}
+          <div className="lg:col-span-5 reveal-item bg-[#25201D] text-[#FAF8F5] rounded-2xl p-5 sm:p-7 h-auto lg:h-full flex flex-col justify-between gap-6">
+            {/* Block 1: Google Review */}
             <div className="space-y-3">
               <h2 className="font-display font-bold text-2xl sm:text-[1.7rem] tracking-tight text-white text-balance">
                 Já provou nossa brasa?
@@ -103,7 +104,7 @@ export function LocationAndReviewSection({ status }: LocationSectionProps) {
                 dos Guararapes.
               </p>
 
-              <div className="pt-1.5">
+              <div className="pt-1">
                 <a
                   href={BUSINESS_INFO.reviewUrl}
                   target="_blank"
@@ -116,7 +117,66 @@ export function LocationAndReviewSection({ status }: LocationSectionProps) {
               </div>
             </div>
 
-            <div className="pt-5 border-t border-white/12 space-y-2">
+            {/* Block 2: Real Order Channels & Service Modalities */}
+            <div className="border-t border-white/10 pt-5">
+              <h3 className="font-sans font-semibold text-sm text-white">
+                Canais de Pedido e Atendimento
+              </h3>
+
+              <ul className="mt-3 space-y-2.5 text-sm text-[#DDD3CC]">
+                <li className="flex items-center gap-2.5">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="w-4 h-4 text-[#E5A93B] shrink-0"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 7h11v9H3V7Z" />
+                    <path d="M14 10h4l3 3v3h-7v-6Z" />
+                    <circle cx="7.5" cy="17.5" r="1.7" />
+                    <circle cx="17.5" cy="17.5" r="1.7" />
+                  </svg>
+                  <span>Delivery rápido na região</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <FastDeliveryBagIcon className="w-4 h-4 text-[#E5A93B] shrink-0" />
+                  <span>Retirada rápida no balcão</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <MapPinIcon className="w-4 h-4 text-[#E5A93B] shrink-0" />
+                  <span>Atendimento presencial na loja física / mesa</span>
+                </li>
+              </ul>
+
+              <div className="grid grid-cols-2 gap-2.5 mt-4">
+                <a
+                  href={BUSINESS_INFO.deliveryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/8 hover:bg-white/14 border border-white/12 text-white text-xs sm:text-sm font-semibold text-center leading-snug transition-[background-color,transform] duration-200 active:scale-[0.98]"
+                >
+                  <FastDeliveryBagIcon className="w-4 h-4 text-[#E5A93B] shrink-0" />
+                  <span>Delivery Próprio</span>
+                </a>
+
+                <a
+                  href={BUSINESS_INFO.ifoodUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[44px] flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/8 hover:bg-white/14 border border-white/12 text-white text-xs sm:text-sm font-semibold text-center leading-snug transition-[background-color,transform] duration-200 active:scale-[0.98]"
+                >
+                  <IFoodSmileIcon className="w-4 h-4 shrink-0" />
+                  <span>iFood</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Block 3: Official Instagram */}
+            <div className="pt-5 border-t border-white/10 space-y-1.5">
               <p className="text-xs text-[#C6B9B0]">Acompanhe a casa no Instagram:</p>
               <a
                 href={BUSINESS_INFO.instagramUrl}
