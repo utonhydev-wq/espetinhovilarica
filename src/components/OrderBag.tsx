@@ -12,6 +12,7 @@ interface OrderBagProps {
   bag: Record<string, number>;
   bagPulseKey: number;
   isOpen: boolean;
+  isChatOpen: boolean;
   onOpen: () => void;
   onClose: () => void;
   onUpdateQty: (itemId: string, delta: number) => void;
@@ -24,6 +25,7 @@ export function OrderBag({
   bag,
   bagPulseKey,
   isOpen,
+  isChatOpen,
   onOpen,
   onClose,
   onUpdateQty,
@@ -78,26 +80,30 @@ export function OrderBag({
     return buildWhatsAppUrl(lines.join('\n'));
   }, [bagItems, subtotal, fulfillment, paymentNote, extraNote]);
 
+  const showFloatingBar = totalCount > 0 && !isOpen;
+
   return (
     <>
-      {/* Floating Bottom Order Bar */}
+      {/* Floating Bottom Order Bar (z-40) — centered on desktop, compact on mobile, hidden when chat open on mobile */}
       <div
-        aria-hidden={totalCount === 0 || isOpen}
-        className={`fixed left-4 right-20 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-[460px] bottom-safe-float z-30 transition-[opacity,transform] duration-250 ease-out ${
-          totalCount > 0 && !isOpen
-            ? 'opacity-100 translate-y-0 pointer-events-auto'
+        aria-hidden={!showFloatingBar}
+        className={`fixed z-40 left-3 right-[76px] bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] md:left-1/2 md:-translate-x-1/2 md:right-auto md:bottom-5 md:w-auto md:min-w-[340px] md:max-w-[440px] transition-[opacity,transform] duration-250 ease-out ${
+          showFloatingBar
+            ? isChatOpen
+              ? 'opacity-0 translate-y-4 pointer-events-none md:opacity-100 md:translate-y-0 md:pointer-events-auto'
+              : 'opacity-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 translate-y-4 pointer-events-none'
         }`}
       >
-        <div className="bg-[#25201D] text-white border border-white/12 shadow-[0_10px_28px_rgba(28,22,18,0.22)] rounded-xl p-2.5 sm:p-3 flex items-center justify-between gap-3">
+        <div className="bg-[#25201D] text-white border border-white/12 shadow-[0_10px_28px_rgba(28,22,18,0.24)] rounded-xl p-2 sm:p-2.5 flex items-center justify-between gap-2.5 sm:gap-4">
           <button
             type="button"
-            tabIndex={totalCount > 0 && !isOpen ? 0 : -1}
+            tabIndex={showFloatingBar ? 0 : -1}
             onClick={onOpen}
-            className="flex items-center gap-3 text-left min-h-[44px] flex-1 cursor-pointer"
+            className="flex items-center gap-2.5 text-left min-h-[44px] min-w-0 flex-1 cursor-pointer"
             aria-label="Abrir resumo da sacola"
           >
-            <span className="relative w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center shrink-0 text-[#E5A93B]">
+            <span className="relative w-9 h-9 sm:w-10 sm:h-10 bg-white/10 rounded-lg flex items-center justify-center shrink-0 text-[#E5A93B]">
               <BagIcon className="w-4 h-4" />
               <span
                 key={bagPulseKey}
@@ -107,10 +113,10 @@ export function OrderBag({
               </span>
             </span>
             <div className="min-w-0">
-              <p className="text-xs text-[#D5C9C1] leading-tight">
+              <p className="text-[11px] sm:text-xs text-[#D5C9C1] leading-tight truncate">
                 {totalCount} {totalCount === 1 ? 'item na sacola' : 'itens na sacola'}
               </p>
-              <p className="text-sm sm:text-base font-bold tabular-nums text-white leading-tight mt-0.5">
+              <p className="text-sm sm:text-base font-bold tabular-nums text-white leading-tight mt-0.5 whitespace-nowrap">
                 {formatBRL(subtotal)}
               </p>
             </div>
@@ -118,7 +124,7 @@ export function OrderBag({
 
           <button
             type="button"
-            tabIndex={totalCount > 0 && !isOpen ? 0 : -1}
+            tabIndex={showFloatingBar ? 0 : -1}
             onClick={onOpen}
             className="min-h-[44px] px-3.5 sm:px-4 py-2 bg-[#C41E24] text-white text-xs sm:text-sm font-semibold rounded-lg hover:bg-[#A6171C] transition-colors duration-200 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
           >
@@ -127,14 +133,16 @@ export function OrderBag({
         </div>
       </div>
 
-      {/* Smooth Slide-Over Order Drawer */}
+      {/* Smooth Slide-Over Order Drawer + Backdrop (z-[60], always above everything) */}
       <div
         role="dialog"
         aria-modal="true"
         aria-hidden={!isOpen}
         aria-labelledby="drawer-bag-title"
-        className={`fixed inset-0 z-50 flex justify-end transition-opacity duration-250 ease-out ${
-          isOpen ? 'opacity-100 pointer-events-auto bg-black/50' : 'opacity-0 pointer-events-none bg-black/0'
+        className={`fixed inset-0 z-[60] flex justify-end transition-opacity duration-250 ease-out ${
+          isOpen
+            ? 'opacity-100 pointer-events-auto bg-black/55'
+            : 'opacity-0 pointer-events-none bg-black/0'
         }`}
       >
         <div className="flex-1" onClick={onClose} aria-hidden="true" />
@@ -145,7 +153,7 @@ export function OrderBag({
           }`}
         >
           {/* Drawer Header */}
-          <div className="bg-[#25201D] text-white px-5 py-4 flex items-center justify-between border-b border-white/10 pt-safe-top">
+          <div className="bg-[#25201D] text-white px-5 py-4 flex items-center justify-between border-b border-white/10 pt-safe-top shrink-0">
             <div>
               <h2 id="drawer-bag-title" className="font-display font-bold text-xl">
                 Sua Sacola
@@ -159,14 +167,14 @@ export function OrderBag({
               className="w-11 h-11 inline-flex items-center justify-center text-white border border-white/15 rounded-lg hover:border-white/40 cursor-pointer"
               aria-label="Fechar sacola"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-5 h-5" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="w-5 h-5" aria-hidden="true">
                 <path d="M6 6l12 12M18 6 6 18" strokeLinecap="round" />
               </svg>
             </button>
           </div>
 
           {/* Drawer Body */}
-          <div className="flex-1 overflow-y-auto px-5 py-5 space-y-5">
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-5 space-y-5">
             {bagItems.length === 0 ? (
               <div className="py-12 text-center space-y-3">
                 <p className="font-display font-semibold text-lg text-[#231A16]">
@@ -318,7 +326,7 @@ export function OrderBag({
 
           {/* Drawer Footer */}
           {bagItems.length > 0 && (
-            <div className="bg-white border-t border-[#EAE2D8] px-5 py-4 space-y-3 pb-[calc(1rem+env(safe-area-inset-bottom,0px))]">
+            <div className="bg-white border-t border-[#EAE2D8] px-5 py-4 space-y-3 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] shrink-0">
               <div className="flex items-baseline justify-between">
                 <span className="text-sm text-[#5E544E]">Subtotal dos itens</span>
                 <span className="font-display font-bold text-2xl tabular-nums text-[#231A16]">

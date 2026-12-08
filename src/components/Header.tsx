@@ -53,7 +53,7 @@ export function Header({ status, bagCount, bagPulseKey, onOpenBag }: HeaderProps
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-white text-[#231A16] border-b border-[#EAE2D8] pt-safe-top">
+    <header className="sticky top-0 z-30 bg-white text-[#231A16] border-b border-[#EAE2D8] pt-safe-top">
       {/* 2px Brand Red Reading Progress Bar */}
       <div aria-hidden="true" className="h-[2px] w-full bg-[#F3ECE3] overflow-hidden">
         <div

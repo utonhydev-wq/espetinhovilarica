@@ -18,6 +18,7 @@ export default function App() {
   const [bag, setBag] = useState<Record<string, number>>({});
   const [bagPulseKey, setBagPulseKey] = useState(0);
   const [isBagOpen, setIsBagOpen] = useState(false);
+  const [isChatOpen, setIsChatOpen] = useState(false);
 
   // GPU-accelerated progressive scroll reveal (unobserves immediately)
   useEffect(() => {
@@ -55,6 +56,30 @@ export default function App() {
     [bag],
   );
 
+  // Mutually exclusive panel handlers: Bag and Assistant are NEVER open simultaneously
+  const handleOpenBag = () => {
+    setIsChatOpen(false);
+    setIsBagOpen(true);
+  };
+
+  const handleCloseBag = () => {
+    setIsBagOpen(false);
+  };
+
+  const handleToggleChat = () => {
+    setIsChatOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        setIsBagOpen(false);
+      }
+      return next;
+    });
+  };
+
+  const handleCloseChat = () => {
+    setIsChatOpen(false);
+  };
+
   const handleAddToBag = (itemId: string) => {
     setBag((prev) => ({
       ...prev,
@@ -86,7 +111,7 @@ export default function App() {
     <div className="min-h-[100dvh] flex flex-col bg-[#FAF8F5] text-[#231A16]">
       <a
         href="#destaques"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#C41E24] focus:text-white focus:rounded-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:px-4 focus:py-2 focus:bg-[#C41E24] focus:text-white focus:rounded-lg"
       >
         Ir direto para os destaques
       </a>
@@ -95,7 +120,7 @@ export default function App() {
         status={status}
         bagCount={bagCount}
         bagPulseKey={bagPulseKey}
-        onOpenBag={() => setIsBagOpen(true)}
+        onOpenBag={handleOpenBag}
       />
 
       <main className="flex-1">
@@ -120,14 +145,18 @@ export default function App() {
         bag={bag}
         bagPulseKey={bagPulseKey}
         isOpen={isBagOpen}
-        onOpen={() => setIsBagOpen(true)}
-        onClose={() => setIsBagOpen(false)}
+        isChatOpen={isChatOpen}
+        onOpen={handleOpenBag}
+        onClose={handleCloseBag}
         onUpdateQty={handleUpdateQty}
         onClearBag={handleClearBag}
       />
 
       <FloatingAssistantAndWhatsApp
         status={status}
+        isOpen={isChatOpen}
+        onToggle={handleToggleChat}
+        onClose={handleCloseChat}
         onSelectCategory={(cat) => {
           setActiveCategory(cat);
           setSearchQuery('');
