@@ -23,17 +23,17 @@ export function LocationAndReviewSection({ status }: LocationSectionProps) {
     <section
       id="localizacao"
       aria-labelledby="localizacao-heading"
-      className="py-12 sm:py-16 bg-white border-t border-[#EAE2D8] text-[#231A16]"
+      className="py-12 sm:py-16 bg-white dark:bg-[#12100E] border-t border-[#EAE2D8] dark:border-[#2E2722] text-[#231A16] dark:text-[#F7F3ED]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Left: Hours, Live Status & Location */}
-          <div className="lg:col-span-7 reveal-item bg-[#FAF8F5] border border-[#EAE2D8] rounded-2xl p-5 sm:p-7 flex flex-col justify-between gap-5">
+          <div className="lg:col-span-7 reveal-item bg-[#FAF8F5] dark:bg-[#1C1815] border border-[#EAE2D8] dark:border-[#2E2722] rounded-2xl p-5 sm:p-7 flex flex-col justify-between gap-5">
             <div className="space-y-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2
                   id="localizacao-heading"
-                  className="font-display font-bold text-2xl sm:text-3xl tracking-tight text-[#231A16]"
+                  className="font-display font-bold text-2xl sm:text-3xl tracking-tight text-[#231A16] dark:text-[#F7F3ED]"
                 >
                   Horários e Localização
                 </h2>
@@ -41,23 +41,27 @@ export function LocationAndReviewSection({ status }: LocationSectionProps) {
               </div>
 
               {/* Concise Real Hours Table */}
-              <div className="grid grid-cols-2 gap-3 bg-white border border-[#EAE2D8] rounded-xl p-3.5">
+              <div className="grid grid-cols-2 gap-3 bg-white dark:bg-[#12100E] border border-[#EAE2D8] dark:border-[#2E2722] rounded-xl p-3.5">
                 {BUSINESS_HOURS_SCHEDULE.map((item) => (
                   <div key={item.days} className="flex items-start gap-2">
-                    <ClockIcon className="w-4 h-4 text-[#C41E24] shrink-0 mt-0.5" />
+                    <ClockIcon className="w-4 h-4 text-[#C41E24] dark:text-[#E5A93B] shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-xs font-semibold text-[#5E544E]">{item.days}</p>
-                      <p className="text-sm font-bold text-[#231A16] tabular-nums">{item.hours}</p>
+                      <p className="text-xs font-semibold text-[#5E544E] dark:text-[#C2B8AE]">
+                        {item.days}
+                      </p>
+                      <p className="text-sm font-bold text-[#231A16] dark:text-[#F7F3ED] tabular-nums">
+                        {item.hours}
+                      </p>
                     </div>
                   </div>
                 ))}
               </div>
 
               <div className="pt-0.5 space-y-1">
-                <p className="text-sm sm:text-base font-semibold text-[#231A16]">
+                <p className="text-sm sm:text-base font-semibold text-[#231A16] dark:text-[#F7F3ED]">
                   {BUSINESS_INFO.addressFull}
                 </p>
-                <p className="text-sm text-[#5E544E]">
+                <p className="text-sm text-[#5E544E] dark:text-[#C2B8AE]">
                   Delivery rápido, retirada no balcão ou atendimento presencial na loja física.
                 </p>
               </div>
@@ -72,7 +76,7 @@ export function LocationAndReviewSection({ status }: LocationSectionProps) {
                 href={BUSINESS_INFO.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#25201D] text-white text-sm font-semibold rounded-xl hover:bg-[#362F2B] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap"
+                className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#25201D] dark:bg-[#12100E] dark:border dark:border-[#2E2722] text-white text-sm font-semibold rounded-xl hover:bg-[#362F2B] dark:hover:bg-[#26201C] dark:hover:border-[#D97706]/40 transition-[background-color,border-color,transform] duration-200 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap"
               >
                 <MapPinIcon className="w-4 h-4 text-[#EAE2D8] shrink-0" />
                 <span>Abrir no Google Maps</span>
@@ -84,22 +88,22 @@ export function LocationAndReviewSection({ status }: LocationSectionProps) {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white text-[#231A16] border border-[#EAE2D8] text-sm font-semibold rounded-xl hover:border-[#C41E24] hover:text-[#C41E24] transition-[border-color,color,transform] duration-200 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap"
+                className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white dark:bg-[#12100E] text-[#231A16] dark:text-[#F7F3ED] border border-[#EAE2D8] dark:border-[#2E2722] text-sm font-semibold rounded-xl hover:border-[#C41E24] dark:hover:border-[#B91C1C]/60 hover:text-[#C41E24] dark:hover:text-[#F87171] transition-[border-color,color,transform] duration-200 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap"
               >
-                <WhatsAppIcon className="w-4 h-4 text-[#1E8E3E] shrink-0" />
+                <WhatsAppIcon className="w-4 h-4 text-[#1E8E3E] dark:text-[#25D366] shrink-0" />
                 <span>Chamar no WhatsApp</span>
               </a>
             </div>
           </div>
 
           {/* Right: Calm Matte Charcoal Review, Channels & Instagram Card */}
-          <div className="lg:col-span-5 reveal-item bg-[#25201D] text-[#FAF8F5] rounded-2xl p-5 sm:p-7 h-auto lg:h-full flex flex-col justify-between gap-6">
+          <div className="lg:col-span-5 reveal-item bg-[#25201D] dark:bg-[#1C1815] text-[#FAF8F5] dark:text-[#F7F3ED] dark:border dark:border-[#2E2722] rounded-2xl p-5 sm:p-7 h-auto lg:h-full flex flex-col justify-between gap-6">
             {/* Block 1: Google Review */}
             <div className="space-y-3">
-              <h2 className="font-display font-bold text-2xl sm:text-[1.7rem] tracking-tight text-white text-balance">
+              <h2 className="font-display font-bold text-2xl sm:text-[1.7rem] tracking-tight text-white dark:text-[#F7F3ED] text-balance">
                 Já provou nossa brasa?
               </h2>
-              <p className="text-sm text-[#D8CEC7] leading-relaxed">
+              <p className="text-sm text-[#D8CEC7] dark:text-[#C2B8AE] leading-relaxed">
                 Deixe sua avaliação real no Google. Sua opinião ajuda outros clientes de Jaboatão
                 dos Guararapes.
               </p>
@@ -109,7 +113,7 @@ export function LocationAndReviewSection({ status }: LocationSectionProps) {
                   href={BUSINESS_INFO.reviewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#C41E24] text-white text-sm font-semibold rounded-xl hover:bg-[#A6171C] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#C41E24] dark:bg-[#B91C1C] text-white text-sm font-semibold rounded-xl hover:bg-[#A6171C] dark:hover:bg-[#991B1B] transition-[background-color,transform] duration-200 hover:-translate-y-0.5 active:scale-[0.98] whitespace-nowrap"
                 >
                   <ReviewStarIcon className="w-4 h-4 shrink-0" />
                   <span>Avaliar no Google</span>
@@ -204,9 +208,9 @@ export function Footer() {
   );
 
   return (
-    <footer className="bg-[#25201D] text-[#DDD3CC] border-t border-white/10 pt-10 pb-safe-footer">
+    <footer className="bg-[#25201D] dark:bg-[#0D0B0A] text-[#DDD3CC] dark:text-[#C2B8AE] border-t border-white/10 dark:border-[#2E2722] pt-10 pb-safe-footer">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 reveal-item">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10 dark:border-[#2E2722]">
           {/* Brand Column with Circular White Logo Badge */}
           <div className="md:col-span-5 space-y-3">
             <div className="flex items-center gap-3">

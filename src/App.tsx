@@ -19,6 +19,32 @@ export default function App() {
   const [bagPulseKey, setBagPulseKey] = useState(0);
   const [isBagOpen, setIsBagOpen] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window === 'undefined') return 'light';
+    try {
+      return window.localStorage.getItem('vilarica-theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    const isDark = theme === 'dark';
+    document.documentElement.classList.toggle('dark', isDark);
+    try {
+      window.localStorage.setItem('vilarica-theme', theme);
+    } catch {
+      // ignore storage errors in private browsing
+    }
+    const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', isDark ? '#12100E' : '#FAF8F5');
+    }
+  }, [theme]);
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   // GPU-accelerated progressive scroll reveal (unobserves immediately)
   useEffect(() => {
@@ -108,16 +134,18 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-[#FAF8F5] text-[#231A16]">
+    <div className="min-h-[100dvh] flex flex-col bg-[#FAF8F5] dark:bg-[#12100E] text-[#231A16] dark:text-[#F7F3ED]">
       <a
         href="#destaques"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:px-4 focus:py-2 focus:bg-[#C41E24] focus:text-white focus:rounded-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[80] focus:px-4 focus:py-2 focus:bg-[#C41E24] focus:text-white focus:rounded-lg"
       >
         Ir direto para os destaques
       </a>
 
       <Header
         status={status}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
         bagCount={bagCount}
         bagPulseKey={bagPulseKey}
         onOpenBag={handleOpenBag}

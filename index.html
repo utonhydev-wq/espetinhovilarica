@@ -9,6 +9,17 @@
       content="Site oficial do Espetinho Vila Rica na R. Vila Rica, 146 (Entrada de Santo Antônio), Jaboatão dos Guararapes - PE. Seg a Sex 17h às 23h | Sáb e Dom 11h às 23h."
     />
     <meta name="theme-color" content="#FAF8F5" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('vilarica-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#12100E');
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Official Logo Favicon -->
     <link
@@ -97,7 +108,7 @@
       }
     </script>
   </head>
-  <body class="bg-[#FAF8F5] text-[#231A16] antialiased selection:bg-[#C41E24] selection:text-white">
+  <body class="bg-[#FAF8F5] dark:bg-[#12100E] text-[#231A16] dark:text-[#F7F3ED] antialiased selection:bg-[#C41E24] selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

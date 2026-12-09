@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
@@ -24,6 +25,12 @@
     -webkit-text-size-adjust: 100%;
     background-color: #FAF8F5;
     color: #231A16;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    background-color: #12100E;
+    color: #F7F3ED;
   }
 
   body {
@@ -67,6 +74,34 @@
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Thin discreet scrollbar (6px / w-1.5) for Atendente Vila Rica chat */
+.chat-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(138, 126, 119, 0.35) transparent;
+}
+.chat-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.chat-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(138, 126, 119, 0.35);
+  border-radius: 9999px;
+}
+.chat-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(138, 126, 119, 0.55);
+}
+html.dark .chat-scrollbar {
+  scrollbar-color: rgba(194, 184, 174, 0.28) transparent;
+}
+html.dark .chat-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(194, 184, 174, 0.28);
+}
+html.dark .chat-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(194, 184, 174, 0.45);
 }
 
 /* Light editorial Hero Fade-Up (GPU transform + opacity) */

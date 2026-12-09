@@ -57,7 +57,7 @@ export function OpenStatusPill({
       <span
         role="status"
         aria-live="polite"
-        className={`inline-flex items-center gap-1.5 rounded-full bg-[#DCFCE7] text-[#166534] border border-[#86EFAC] font-semibold whitespace-nowrap shrink-0 ${
+        className={`inline-flex items-center gap-1.5 rounded-full bg-[#DCFCE7] text-[#166534] border border-[#86EFAC] dark:bg-emerald-950/90 dark:border-emerald-500/40 dark:text-emerald-300 font-semibold whitespace-nowrap shrink-0 ${
           compact ? 'px-2.5 py-1 text-xs' : 'px-3 py-1 text-xs sm:text-[13px]'
         }`}
       >
@@ -67,7 +67,9 @@ export function OpenStatusPill({
         </span>
         <span>{compact ? status.shortLabel : status.label}</span>
         {showDetail && (
-          <span className="font-normal text-[#166534]/85">· {status.detail}</span>
+          <span className="font-normal text-[#166534]/85 dark:text-emerald-300/85">
+            · {status.detail}
+          </span>
         )}
       </span>
     );
@@ -77,16 +79,62 @@ export function OpenStatusPill({
     <span
       role="status"
       aria-live="polite"
-      className={`inline-flex items-center gap-1.5 rounded-full bg-[#FEE2E2] text-[#991B1B] border border-[#FCA5A5] font-semibold whitespace-nowrap shrink-0 ${
+      className={`inline-flex items-center gap-1.5 rounded-full bg-[#FEE2E2] text-[#991B1B] border border-[#FCA5A5] dark:bg-red-950/90 dark:border-red-500/40 dark:text-red-300 font-semibold whitespace-nowrap shrink-0 ${
         compact ? 'px-2.5 py-1 text-xs' : 'px-3 py-1 text-xs sm:text-[13px]'
       }`}
     >
       <span className="w-2 h-2 rounded-full bg-[#EF4444] shrink-0" aria-hidden="true" />
       <span>{compact ? status.shortLabel : status.label}</span>
       {showDetail && (
-        <span className="font-normal text-[#991B1B]/85">· {status.detail}</span>
+        <span className="font-normal text-[#991B1B]/85 dark:text-red-300/85">
+          · {status.detail}
+        </span>
       )}
     </span>
+  );
+}
+
+/** Inline Sun SVG for Light/Dark Theme Toggle */
+export function SunIcon({ className = 'w-5 h-5' }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5v2" />
+      <path d="M12 19.5v2" />
+      <path d="m4.93 4.93 1.41 1.41" />
+      <path d="m17.66 17.66 1.41 1.41" />
+      <path d="M2.5 12h2" />
+      <path d="M19.5 12h2" />
+      <path d="m4.93 19.07 1.41-1.41" />
+      <path d="m17.66 6.34 1.41-1.41" />
+    </svg>
+  );
+}
+
+/** Inline Moon SVG for Light/Dark Theme Toggle */
+export function MoonIcon({ className = 'w-5 h-5' }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M20.354 15.354A9 9 0 0 1 8.646 3.646 9.003 9.003 0 0 0 12 21a9.003 9.003 0 0 0 8.354-5.646Z" />
+    </svg>
   );
 }
 
@@ -300,18 +348,44 @@ export function LocationSchematicSvg() {
       className="w-full h-auto"
       aria-hidden="true"
     >
-      <rect x="0.5" y="0.5" width="359" height="123" rx="10" fill="#FFFFFF" stroke="#EAE2D8" />
-      <path d="M0 36H360M0 88H360M96 0V124M248 0V124" stroke="#F3ECE3" strokeWidth="1" />
-      <path d="M24 102L142 64L336 32" stroke="#E5D9CA" strokeWidth="6" strokeLinecap="round" />
-      <path d="M24 102L142 64L336 32" stroke="#FFFFFF" strokeWidth="1.5" strokeDasharray="5 5" />
-      <path d="M142 64L178 116" stroke="#EAE2D8" strokeWidth="5" strokeLinecap="round" />
-      <circle cx="142" cy="64" r="16" fill="#C41E24" fillOpacity="0.12" />
+      <rect
+        x="0.5"
+        y="0.5"
+        width="359"
+        height="123"
+        rx="10"
+        className="fill-white stroke-[#EAE2D8] dark:fill-[#12100E] dark:stroke-[#2E2722]"
+      />
+      <path
+        d="M0 36H360M0 88H360M96 0V124M248 0V124"
+        className="stroke-[#F3ECE3] dark:stroke-[#221D19]"
+        strokeWidth="1"
+      />
+      <path
+        d="M24 102L142 64L336 32"
+        className="stroke-[#E5D9CA] dark:stroke-[#2E2722]"
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M24 102L142 64L336 32"
+        className="stroke-white dark:stroke-[#161311]"
+        strokeWidth="1.5"
+        strokeDasharray="5 5"
+      />
+      <path
+        d="M142 64L178 116"
+        className="stroke-[#EAE2D8] dark:stroke-[#2E2722]"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+      <circle cx="142" cy="64" r="16" fill="#C41E24" fillOpacity="0.16" />
       <circle cx="142" cy="64" r="6.5" fill="#C41E24" />
       <circle cx="142" cy="64" r="2.3" fill="#FFFFFF" />
       <text
         x="166"
         y="59"
-        fill="#231A16"
+        className="fill-[#231A16] dark:fill-[#F7F3ED]"
         fontSize="11"
         fontWeight="700"
         fontFamily="Plus Jakarta Sans, sans-serif"
@@ -321,7 +395,7 @@ export function LocationSchematicSvg() {
       <text
         x="166"
         y="74"
-        fill="#5E544E"
+        className="fill-[#5E544E] dark:fill-[#C2B8AE]"
         fontSize="10"
         fontFamily="Plus Jakarta Sans, sans-serif"
       >

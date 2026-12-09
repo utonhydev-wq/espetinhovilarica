@@ -85,7 +85,7 @@ export function OrderBag({
       {/* Floating Bottom Order Bar (z-40) — aligned with WhatsApp button on mobile, centered on desktop */}
       <div
         aria-hidden={!showFloatingBar}
-        className={`fixed bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] left-3 right-[5.25rem] h-14 flex items-center justify-between gap-2 px-3 rounded-full bg-[#25201D] text-white border border-white/12 shadow-lg z-40 md:left-1/2 md:-translate-x-1/2 md:right-auto md:bottom-5 md:w-auto md:min-w-[340px] md:max-w-[440px] md:h-auto md:px-3.5 md:py-2 md:gap-4 transition-[opacity,transform] duration-250 ease-out ${
+        className={`fixed bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] left-3 right-[5.25rem] h-14 flex items-center justify-between gap-2 px-3 rounded-full bg-[#25201D] dark:bg-[#1C1815] text-white border border-white/12 dark:border-[#362E28] shadow-lg z-40 md:left-1/2 md:-translate-x-1/2 md:right-auto md:bottom-5 md:w-auto md:min-w-[340px] md:max-w-[440px] md:h-auto md:px-3.5 md:py-2 md:gap-4 transition-[opacity,transform] duration-250 ease-out ${
           showFloatingBar
             ? 'opacity-100 translate-y-0 pointer-events-auto'
             : 'opacity-0 translate-y-4 pointer-events-none'
@@ -102,13 +102,13 @@ export function OrderBag({
             <BagIcon className="w-4 h-4" />
             <span
               key={bagPulseKey}
-              className="animate-bag-pop absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C41E24] text-white text-[10px] font-bold tabular-nums flex items-center justify-center"
+              className="animate-bag-pop absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C41E24] dark:bg-[#B91C1C] text-white text-[10px] font-bold tabular-nums flex items-center justify-center"
             >
               {totalCount}
             </span>
           </span>
           <div className="min-w-0">
-            <p className="text-[11px] text-[#D5C9C1] leading-tight truncate">
+            <p className="text-[11px] text-[#D5C9C1] dark:text-[#C2B8AE] leading-tight truncate">
               {totalCount} {totalCount === 1 ? 'item' : 'itens'}
               <span className="hidden sm:inline"> na sacola</span>
             </p>
@@ -122,33 +122,33 @@ export function OrderBag({
           type="button"
           tabIndex={showFloatingBar ? 0 : -1}
           onClick={onOpen}
-          className="min-h-[38px] md:min-h-[40px] px-3.5 py-2 bg-[#C41E24] text-white text-xs md:text-sm font-semibold rounded-full hover:bg-[#A6171C] transition-colors duration-200 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
+          className="min-h-[38px] md:min-h-[40px] px-3.5 py-2 bg-[#C41E24] dark:bg-[#B91C1C] text-white text-xs md:text-sm font-semibold rounded-full hover:bg-[#A6171C] dark:hover:bg-[#991B1B] transition-colors duration-200 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer"
         >
           Finalizar
         </button>
       </div>
 
-      {/* Smooth Slide-Over Order Drawer + Backdrop (z-[60], always above everything) */}
+      {/* Smooth Slide-Over Order Drawer + Backdrop (z-[70], always above everything) */}
       <div
         role="dialog"
         aria-modal="true"
         aria-hidden={!isOpen}
         aria-labelledby="drawer-bag-title"
-        className={`fixed inset-0 z-[60] flex justify-end transition-opacity duration-250 ease-out ${
+        className={`fixed inset-0 z-[70] flex justify-end transition-opacity duration-250 ease-out ${
           isOpen
-            ? 'opacity-100 pointer-events-auto bg-black/55'
+            ? 'opacity-100 pointer-events-auto bg-black/55 dark:bg-black/70'
             : 'opacity-0 pointer-events-none bg-black/0'
         }`}
       >
         <div className="flex-1" onClick={onClose} aria-hidden="true" />
 
         <div
-          className={`w-full max-w-md bg-[#FAF8F5] text-[#231A16] h-full flex flex-col border-l border-[#EAE2D8] shadow-2xl transition-transform duration-300 ease-out ${
+          className={`w-full max-w-md bg-[#FAF8F5] dark:bg-[#161311] text-[#231A16] dark:text-[#F7F3ED] h-full flex flex-col border-l border-[#EAE2D8] dark:border-[#2E2722] shadow-2xl transition-transform duration-300 ease-out ${
             isOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
         >
           {/* Drawer Header */}
-          <div className="bg-[#25201D] text-white px-5 py-4 flex items-center justify-between border-b border-white/10 pt-safe-top shrink-0">
+          <div className="bg-[#25201D] dark:bg-[#0D0B0A] text-white px-5 py-4 flex items-center justify-between border-b border-white/10 dark:border-[#2E2722] pt-safe-top shrink-0">
             <div>
               <h2 id="drawer-bag-title" className="font-display font-bold text-xl">
                 Sua Sacola
@@ -172,17 +172,17 @@ export function OrderBag({
           <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-5 space-y-5">
             {bagItems.length === 0 ? (
               <div className="py-12 text-center space-y-3">
-                <p className="font-display font-semibold text-lg text-[#231A16]">
+                <p className="font-display font-semibold text-lg text-[#231A16] dark:text-[#F7F3ED]">
                   Sua sacola está vazia
                 </p>
-                <p className="text-sm text-[#5E544E]">
+                <p className="text-sm text-[#5E544E] dark:text-[#C2B8AE]">
                   Adicione espetinhos, pratos ou bebidas nos destaques para montar seu pedido.
                 </p>
                 <button
                   type="button"
                   tabIndex={isOpen ? 0 : -1}
                   onClick={onClose}
-                  className="min-h-[44px] px-5 py-2.5 bg-[#C41E24] text-white text-sm font-semibold rounded-xl cursor-pointer"
+                  className="min-h-[44px] px-5 py-2.5 bg-[#C41E24] dark:bg-[#B91C1C] text-white text-sm font-semibold rounded-xl cursor-pointer"
                 >
                   Voltar aos destaques
                 </button>
@@ -191,40 +191,40 @@ export function OrderBag({
               <>
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#5E544E]">
+                    <span className="text-xs font-semibold text-[#5E544E] dark:text-[#C2B8AE]">
                       Itens ({totalCount})
                     </span>
                     <button
                       type="button"
                       tabIndex={isOpen ? 0 : -1}
                       onClick={onClearBag}
-                      className="text-xs font-semibold text-[#C41E24] hover:underline cursor-pointer py-1"
+                      className="text-xs font-semibold text-[#C41E24] dark:text-[#F87171] hover:underline cursor-pointer py-1"
                     >
                       Limpar sacola
                     </button>
                   </div>
 
-                  <ul className="divide-y divide-[#EAE2D8] bg-white border border-[#EAE2D8] rounded-xl overflow-hidden">
+                  <ul className="divide-y divide-[#EAE2D8] dark:divide-[#2E2722] bg-white dark:bg-[#1C1815] border border-[#EAE2D8] dark:border-[#2E2722] rounded-xl overflow-hidden">
                     {bagItems.map(({ item, qty, lineTotal }) => (
                       <li key={item.id} className="p-3.5 flex items-center justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="text-sm font-semibold text-[#231A16] leading-snug">
+                          <p className="text-sm font-semibold text-[#231A16] dark:text-[#F7F3ED] leading-snug">
                             {item.name}
                           </p>
-                          <p className="text-xs text-[#5E544E] tabular-nums mt-0.5">
+                          <p className="text-xs text-[#5E544E] dark:text-[#C2B8AE] tabular-nums mt-0.5">
                             {formatBRL(item.price!)} un. ·{' '}
-                            <span className="font-bold text-[#C41E24]">
+                            <span className="font-bold text-[#C41E24] dark:text-[#F87171]">
                               {formatBRL(lineTotal)}
                             </span>
                           </p>
                         </div>
 
-                        <div className="inline-flex items-center border border-[#EAE2D8] rounded-lg shrink-0 overflow-hidden">
+                        <div className="inline-flex items-center border border-[#EAE2D8] dark:border-[#2E2722] rounded-lg shrink-0 overflow-hidden bg-transparent dark:bg-[#12100E]">
                           <button
                             type="button"
                             tabIndex={isOpen ? 0 : -1}
                             onClick={() => onUpdateQty(item.id, -1)}
-                            className="w-10 h-10 inline-flex items-center justify-center text-sm font-semibold hover:bg-[#FAF8F5] cursor-pointer"
+                            className="w-10 h-10 inline-flex items-center justify-center text-sm font-semibold hover:bg-[#FAF8F5] dark:hover:bg-[#221D19] cursor-pointer"
                             aria-label={`Remover um ${item.name}`}
                           >
                             −
@@ -236,7 +236,7 @@ export function OrderBag({
                             type="button"
                             tabIndex={isOpen ? 0 : -1}
                             onClick={() => onUpdateQty(item.id, 1)}
-                            className="w-10 h-10 inline-flex items-center justify-center text-sm font-semibold hover:bg-[#FAF8F5] cursor-pointer"
+                            className="w-10 h-10 inline-flex items-center justify-center text-sm font-semibold hover:bg-[#FAF8F5] dark:hover:bg-[#221D19] cursor-pointer"
                             aria-label={`Adicionar um ${item.name}`}
                           >
                             +
@@ -249,7 +249,7 @@ export function OrderBag({
 
                 {/* Fulfillment Choice */}
                 <div className="space-y-2">
-                  <span className="block text-xs font-semibold text-[#5E544E]">
+                  <span className="block text-xs font-semibold text-[#5E544E] dark:text-[#C2B8AE]">
                     Modalidade do pedido
                   </span>
                   <div className="grid grid-cols-2 gap-2">
@@ -261,8 +261,8 @@ export function OrderBag({
                         onClick={() => setFulfillment(mode)}
                         className={`min-h-[44px] px-3 py-2 text-sm font-semibold rounded-xl border transition-colors duration-150 cursor-pointer ${
                           fulfillment === mode
-                            ? 'bg-[#C41E24] text-white border-[#C41E24]'
-                            : 'bg-white text-[#231A16] border-[#EAE2D8] hover:border-[#C41E24]'
+                            ? 'bg-[#C41E24] dark:bg-[#B91C1C] text-white border-[#C41E24] dark:border-[#B91C1C]'
+                            : 'bg-white dark:bg-[#1C1815] text-[#231A16] dark:text-[#F7F3ED] border-[#EAE2D8] dark:border-[#2E2722] hover:border-[#C41E24] dark:hover:border-[#B91C1C]/60'
                         }`}
                       >
                         {mode}
@@ -276,7 +276,7 @@ export function OrderBag({
                   <div>
                     <label
                       htmlFor="bag-payment"
-                      className="block text-xs font-semibold text-[#5E544E] mb-1.5"
+                      className="block text-xs font-semibold text-[#5E544E] dark:text-[#C2B8AE] mb-1.5"
                     >
                       Forma de pagamento (opcional)
                     </label>
@@ -287,14 +287,14 @@ export function OrderBag({
                       value={paymentNote}
                       onChange={(e) => setPaymentNote(e.target.value)}
                       placeholder="Ex.: Pix, cartão ou dinheiro"
-                      className="w-full min-h-[44px] px-3.5 py-2 bg-white border border-[#EAE2D8] rounded-xl text-[16px] text-[#231A16] placeholder:text-[#8A7E77] focus:border-[#C41E24] focus:outline-none"
+                      className="w-full min-h-[44px] px-3.5 py-2 bg-white dark:bg-[#1C1815] border border-[#EAE2D8] dark:border-[#2E2722] rounded-xl text-[16px] text-[#231A16] dark:text-[#F7F3ED] placeholder:text-[#8A7E77] dark:placeholder:text-[#8F847A] focus:border-[#C41E24] dark:focus:border-[#B91C1C] focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="bag-notes"
-                      className="block text-xs font-semibold text-[#5E544E] mb-1.5"
+                      className="block text-xs font-semibold text-[#5E544E] dark:text-[#C2B8AE] mb-1.5"
                     >
                       {fulfillment === 'Delivery'
                         ? 'Endereço / observações (opcional)'
@@ -311,7 +311,7 @@ export function OrderBag({
                           ? 'Rua, número, bairro, ponto da carne...'
                           : 'Ex.: macaxeira ou cuscuz, ponto da carne...'
                       }
-                      className="w-full px-3.5 py-2.5 bg-white border border-[#EAE2D8] rounded-xl text-[16px] text-[#231A16] placeholder:text-[#8A7E77] focus:border-[#C41E24] focus:outline-none resize-none"
+                      className="w-full px-3.5 py-2.5 bg-white dark:bg-[#1C1815] border border-[#EAE2D8] dark:border-[#2E2722] rounded-xl text-[16px] text-[#231A16] dark:text-[#F7F3ED] placeholder:text-[#8A7E77] dark:placeholder:text-[#8F847A] focus:border-[#C41E24] dark:focus:border-[#B91C1C] focus:outline-none resize-none"
                     />
                   </div>
                 </div>
@@ -321,10 +321,10 @@ export function OrderBag({
 
           {/* Drawer Footer */}
           {bagItems.length > 0 && (
-            <div className="bg-white border-t border-[#EAE2D8] px-5 py-4 space-y-3 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] shrink-0">
+            <div className="bg-white dark:bg-[#1C1815] border-t border-[#EAE2D8] dark:border-[#2E2722] px-5 py-4 space-y-3 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] shrink-0">
               <div className="flex items-baseline justify-between">
-                <span className="text-sm text-[#5E544E]">Subtotal dos itens</span>
-                <span className="font-display font-bold text-2xl tabular-nums text-[#231A16]">
+                <span className="text-sm text-[#5E544E] dark:text-[#C2B8AE]">Subtotal dos itens</span>
+                <span className="font-display font-bold text-2xl tabular-nums text-[#231A16] dark:text-[#F7F3ED]">
                   {formatBRL(subtotal)}
                 </span>
               </div>
