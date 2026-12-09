@@ -23,14 +23,22 @@ export interface AssistantReply {
   actions?: AssistantAction[];
 }
 
-export const QUICK_CHIPS = [
+export const PRIMARY_QUICK_CHIPS = [
   'Tá aberto agora?',
   'Ver espetinhos',
+  'Links de delivery',
+] as const;
+
+export const MORE_QUICK_CHIPS = [
   'Pratos para 2 a 4 pessoas',
   'Almoço executivo',
   'Bebidas',
   'Endereço e retirada',
-  'Links de delivery',
+] as const;
+
+export const QUICK_CHIPS = [
+  ...PRIMARY_QUICK_CHIPS,
+  ...MORE_QUICK_CHIPS,
 ] as const;
 
 function formatItemLine(item: MenuItem): string {

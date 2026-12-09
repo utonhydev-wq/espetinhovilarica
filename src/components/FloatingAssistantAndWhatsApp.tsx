@@ -9,7 +9,8 @@ import {
 import { BusinessStatus } from '../utils/businessHours';
 import {
   AssistantAction,
-  QUICK_CHIPS,
+  MORE_QUICK_CHIPS,
+  PRIMARY_QUICK_CHIPS,
   generateAssistantReply,
 } from '../utils/assistantEngine';
 import {
@@ -56,13 +57,48 @@ export function FloatingAssistantAndWhatsApp({
 }: FloatingAssistantAndWhatsAppProps) {
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_MESSAGE]);
+  const [isMoreOpen, setIsMoreOpen] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
+  const moreMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (isOpen && listRef.current) {
       listRef.current.scrollTop = listRef.current.scrollHeight;
     }
+    if (!isOpen) {
+      setIsMoreOpen(false);
+    }
   }, [messages, isOpen]);
+
+  useEffect(() => {
+    if (!isMoreOpen) return;
+
+    const handlePointerDown = (event: MouseEvent | TouchEvent) => {
+      if (
+        moreMenuRef.current &&
+        event.target instanceof Node &&
+        !moreMenuRef.current.contains(event.target)
+      ) {
+        setIsMoreOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsMoreOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('touchstart', handlePointerDown, { passive: true });
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('touchstart', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isMoreOpen]);
 
   const sendMessage = (text: string) => {
     const trimmed = text.trim();
@@ -296,21 +332,81 @@ export function FloatingAssistantAndWhatsApp({
           ))}
         </div>
 
-        {/* 3. Fixed Footer (shrink-0): Wrapping Quick Chips + Clean 16px Input */}
-        <div className="shrink-0 border-t border-[#EAE2D8]">
-          {/* Wrapping Quick-Reply Chips (no clipped horizontal text) */}
-          <div className="px-3 py-2 bg-[#F3ECE3] flex flex-wrap gap-1.5">
-            {QUICK_CHIPS.map((chip) => (
+        {/* 3. Fixed Footer (shrink-0): Transparent 3-Chip Bar + Overflow Popover + 16px Input */}
+        <div className="shrink-0">
+          {/* Transparent Quick-Reply Chips Area (3 primary + ••• popover) */}
+          <div
+            ref={moreMenuRef}
+            className="px-3 pt-2 pb-1 bg-transparent border-0 flex items-center flex-wrap gap-1.5 relative"
+          >
+            {PRIMARY_QUICK_CHIPS.map((chip) => (
               <button
                 key={chip}
                 type="button"
                 tabIndex={isOpen ? 0 : -1}
-                onClick={() => sendMessage(chip)}
-                className="min-h-[32px] px-2.5 py-1 text-[11px] sm:text-xs font-semibold bg-white text-[#231A16] border border-[#EAE2D8] rounded-full hover:border-[#C41E24] hover:text-[#C41E24] transition-colors duration-150 active:scale-[0.98] leading-snug cursor-pointer"
+                onClick={() => {
+                  setIsMoreOpen(false);
+                  sendMessage(chip);
+                }}
+                className="min-h-[34px] px-2.5 py-1 text-[11px] sm:text-xs font-semibold bg-white/90 text-[#231A16] border border-[#E5D9CA] rounded-full hover:border-[#C41E24] hover:text-[#C41E24] transition-colors duration-150 active:scale-[0.98] leading-snug cursor-pointer"
               >
                 {chip}
               </button>
             ))}
+
+            {/* Three-Dots Overflow Trigger */}
+            <button
+              type="button"
+              tabIndex={isOpen ? 0 : -1}
+              onClick={() => setIsMoreOpen((prev) => !prev)}
+              aria-label="Mais opções"
+              aria-expanded={isMoreOpen}
+              aria-haspopup="menu"
+              className={`min-h-[34px] min-w-[38px] px-2.5 inline-flex items-center justify-center rounded-full bg-white/90 border transition-colors duration-150 active:scale-[0.98] cursor-pointer ${
+                isMoreOpen
+                  ? 'border-[#C41E24] text-[#C41E24]'
+                  : 'border-[#E5D9CA] text-[#231A16] hover:border-[#C41E24] hover:text-[#C41E24]'
+              }`}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="w-4 h-4"
+                aria-hidden="true"
+              >
+                <circle cx="5" cy="12" r="2" />
+                <circle cx="12" cy="12" r="2" />
+                <circle cx="19" cy="12" r="2" />
+              </svg>
+            </button>
+
+            {/* Floating Popover Above the Bar */}
+            <div
+              role="menu"
+              aria-label="Mais atalhos rápidos"
+              aria-hidden={!isMoreOpen}
+              className={`absolute bottom-full right-3 mb-2 w-56 rounded-xl bg-white border border-[#EAE2D8] shadow-xl p-1.5 z-20 origin-bottom-right transition-[opacity,transform] duration-200 ease-out ${
+                isMoreOpen
+                  ? 'opacity-100 translate-y-0 pointer-events-auto'
+                  : 'opacity-0 translate-y-2 pointer-events-none'
+              }`}
+            >
+              {MORE_QUICK_CHIPS.map((chip) => (
+                <button
+                  key={chip}
+                  type="button"
+                  role="menuitem"
+                  tabIndex={isOpen && isMoreOpen ? 0 : -1}
+                  onClick={() => {
+                    setIsMoreOpen(false);
+                    sendMessage(chip);
+                  }}
+                  className="w-full text-left min-h-[38px] px-3 py-2 text-xs font-semibold text-[#231A16] rounded-lg hover:bg-[#FAF8F5] hover:text-[#C41E24] transition-colors duration-150 cursor-pointer flex items-center justify-between gap-2"
+                >
+                  <span>{chip}</span>
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* 16px Text Input Bar */}
